@@ -271,6 +271,17 @@
   };
   if (!reduceMotion) setInterval(() => { if (!document.hidden) live(); }, 800);
 
+  // ticking timer on the AI-agent pill (restarts with each 9 s animation loop)
+  const aaTime = $(".aa-time");
+  if (aaTime && !reduceMotion) {
+    const t0 = performance.now();
+    setInterval(() => {
+      if (document.hidden) return;
+      const secs = 134 + Math.floor(((performance.now() - t0) % 9000) / 1000);
+      aaTime.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+    }, 1000);
+  }
+
   // tab strip in the bento
   const strip = $$("#tabstrip span");
   if (strip.length) {

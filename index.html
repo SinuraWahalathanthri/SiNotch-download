@@ -61,6 +61,7 @@
       <a href="#demo">Try it</a>
       <a href="#features">Features</a>
       <a href="#shelf">Shelf</a>
+      <a href="#agents">AI agents</a>
       <a href="#gaming">Gaming</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -282,8 +283,8 @@
     <!-- ========== MARQUEE ========== -->
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span>Now Playing</span><span>Live waveform</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
-        <span>Now Playing</span><span>Live waveform</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
+        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
+        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
       </div>
     </div>
 
@@ -382,6 +383,40 @@
       </div>
     </section>
 
+    <!-- ========== AI AGENTS ========== -->
+    <section class="agents-sec" id="agents">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="eyebrow">AI agents</span>
+          <h2>Know the moment<br />your agent's done.</h2>
+          <p>Kick off a task in Claude Code or Codex, then go watch something. A little pill with a live timer rides along in the notch, right next to your music or video, and the notch tells you the second it finishes or needs you.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Aider and more</li>
+            <li><svg><use href="#i-check"/></svg>Works out of the box by spotting agent activity</li>
+            <li><svg><use href="#i-check"/></svg>One click in Settings for instant, exact updates with the project and task</li>
+            <li><svg><use href="#i-check"/></svg>Several agents at once, all listed in the AI Agents tab</li>
+          </ul>
+        </div>
+        <div class="agent-anim reveal" style="--d:.1s" aria-hidden="true">
+          <div class="aa-screen">
+            <div class="aa-video"><div class="aa-play"><svg><use href="#i-play"/></svg></div><div class="aa-bar"><b></b></div></div>
+            <div class="aa-island">
+              <div class="aa-compact">
+                <span class="aa-chip"><i class="aa-spin"></i><span>Claude</span><b class="aa-time">2:14</b></span>
+                <span class="art art-a aa-art"></span>
+                <span class="aa-title">Lo-fi beats to code to</span>
+                <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="aa-toast">
+                <span class="aa-check"><svg><use href="#i-check"/></svg></span>
+                <div><strong>Claude Code finished</strong><small>portfolio-site · Add a dark mode toggle</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== GAMING ========== -->
     <section class="gaming" id="gaming">
       <div class="split split-rev">
@@ -454,6 +489,7 @@
         <details class="reveal"><summary>Windows SmartScreen warned me. Is it safe?<svg><use href="#i-plus"/></svg></summary><div><p>SmartScreen warns about apps that aren't code-signed yet. Choose <b>More info</b> and then <b>Run anyway</b>. SiNotch installs only for your account and never asks for admin rights.</p></div></details>
         <details class="reveal"><summary>Why does the FPS counter say it needs administrator?<svg><use href="#i-plus"/></svg></summary><div><p>Reading frame timings uses the same Windows event tracing as PresentMon, which requires admin rights. Use <b>Settings &rsaquo; Restart as administrator</b>, or turn on <b>Start as administrator</b> to launch that way at sign-in.</p></div></details>
         <details class="reveal"><summary>Does it show over fullscreen games?<svg><use href="#i-plus"/></svg></summary><div><p>Over borderless and windowed fullscreen, yes (the default in most modern games). Windows doesn't allow any overlay over exclusive fullscreen.</p></div></details>
+        <details class="reveal"><summary>Which AI agents does it work with?<svg><use href="#i-plus"/></svg></summary><div><p>Out of the box it spots Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Aider, Goose and Qwen Code by their activity. For instant, exact updates with the project and task name, click <b>Connect</b> next to Claude Code or Codex in <b>Settings &rsaquo; AI agents</b>.</p></div></details>
         <details class="reveal"><summary>Where do my Shelf files go?<svg><use href="#i-plus"/></svg></summary><div><p>Into a normal folder you pick in Settings, on any drive. Open it in Explorer whenever you like; removing an item sends it to the Recycle Bin.</p></div></details>
         <details class="reveal"><summary>Can it sit on my second monitor?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. Pick the display in Settings. Win + Alt + Space always opens it on the display your cursor is on.</p></div></details>
         <details class="reveal"><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div><p>Open <b>Settings &rsaquo; Apps</b>, find <b>SiNotch</b> and choose Uninstall. Your Shelf files are left untouched.</p></div></details>
@@ -463,8 +499,8 @@
 
   <footer class="footer">
     <div class="f-brand"><img src="/assets/icon-256.png" alt="" width="28" height="28" /><span>SiNotch</span></div>
-    <p>A Dynamic Island for Windows. &copy; <span id="year">2026</span> SiNotch.</p>
-    <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="#top">Back to top</a></nav>
+    <p>&copy; <span id="year">2026</span> Sinura Wahalathanthri. All rights reserved.</p>
+    <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
   <script src="/main.js" defer></script>
