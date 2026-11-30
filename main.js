@@ -295,6 +295,44 @@
     }, 1500);
   }
 
+  // search and terminal card: types a query, shows what SiNotch would show
+  const sdType = $(".sd-type"), sdOut = $(".sd-out");
+  if (sdType && sdOut) {
+    const demos = [
+      { q: "pai", out: '<div><span class="ico-dot"></span>Paint<small>App</small></div><div><span class="ico-dot" style="opacity:.6"></span>Paint 3D<small>App</small></div>' },
+      { q: "12*7+3", out: '<div><b>= 87</b><small>Enter to copy</small></div>' },
+      { q: "> Get-Date -Format dddd", out: "<pre>PS C:\\Users\\you&gt; Get-Date -Format dddd\nTuesday</pre>" },
+    ];
+    let d = 0;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async function loop() {
+      for (;;) {
+        const { q, out } = demos[d];
+        sdOut.innerHTML = "";
+        for (let i = 1; i <= q.length; i++) { sdType.textContent = q.slice(0, i); await sleep(reduceMotion ? 0 : 90); }
+        await sleep(350);
+        sdOut.innerHTML = out;
+        await sleep(2600);
+        d = (d + 1) % demos.length;
+        while (document.hidden) await sleep(1500);
+      }
+    })();
+  }
+
+  // lyrics card: the highlighted line moves through the song
+  const lyr = $(".lyrics-demo");
+  if (lyr && !reduceMotion) {
+    const lines = ["City lights are fading slow", "Hold on to the afterglow", "We were never letting go", "Dancing where the rivers flow", "Every road will lead us home"];
+    let k = 1;
+    setInterval(() => {
+      if (document.hidden) return;
+      k = (k + 1) % lines.length;
+      const spans = lyr.querySelectorAll("span");
+      [k - 1, k, k + 1].forEach((n, i) => { spans[i].textContent = lines[(n + lines.length) % lines.length]; });
+      spans[1].animate([{ opacity: 0.3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "ease-out" });
+    }, 2200);
+  }
+
   // ------------------------------------------------------------------ island demo
   const screen = $("#screen"), island = $("#island"), cursor = $("#fakeCursor"), file = $("#deskFile");
   if (!screen || !island) return;

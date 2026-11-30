@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>SiNotch: A Dynamic Island for Windows</title>
-  <meta name="description" content="SiNotch puts music, files, clipboard history and game stats in a little island at the top of your Windows screen. Free for Windows 10 and 11." />
+  <meta name="description" content="SiNotch puts music with lyrics, files, AI agents, messages, weather, notes and game stats in a little island at the top of your Windows screen. Free for Windows 10 and 11." />
   <meta name="theme-color" content="#0b0718" />
   <meta property="og:title" content="SiNotch: A Dynamic Island for Windows" />
   <meta property="og:description" content="Music, files, clipboard and game stats in a notch at the top of your screen. Point at it and it opens." />
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=1.2.0" />
 </head>
 <body>
   <!-- Icon sprite (no emoji anywhere) -->
@@ -36,6 +36,18 @@
       <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.8 9a13.5 13.5 0 0 1 18.4 0M5.8 12.3a9 9 0 0 1 12.4 0M8.8 15.5a4.6 4.6 0 0 1 6.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
       <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 17 4-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.8" fill="currentColor"/></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.3 2.5h3.4l.5 2.6 1.6.9 2.5-.9 1.7 2.9-2 1.7v1.8l2 1.7-1.7 2.9-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-2.9 2-1.7V9.7l-2-1.7 1.7-2.9 2.5.9 1.6-.9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 20zM9 11h7M9 15h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11M4 20h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.7 1.8-1.7h2.3a3.8 3.8 0 0 0 3.8-3.8C20.5 7 16.7 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.8" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.6" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 20.5h6M12 16.5v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 13.5V10M10 3h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h.5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 4.8 13.4h6L9.9 22l8.8-11.6h-6z"/></symbol>
@@ -60,8 +72,10 @@
     <nav class="links" aria-label="Sections">
       <a href="#demo">Try it</a>
       <a href="#features">Features</a>
+      <a href="#looks">Looks</a>
       <a href="#shelf">Shelf</a>
       <a href="#agents">AI agents</a>
+      <a href="#live">Live</a>
       <a href="#gaming">Gaming</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -95,7 +109,7 @@
         </div>
         <a class="chip reveal" style="--d:.08s" href="#download"><span class="dot"></span>Free&nbsp;·&nbsp;Windows 10 &amp; 11</a>
         <h1 class="reveal" style="--d:.14s">Your notch,<br /><span class="grad-text">finally on Windows.</span></h1>
-        <p class="lead reveal" style="--d:.22s">Music, files, clipboard history and game stats in a little island at the top of your screen. Point at it and it opens up.</p>
+        <p class="lead reveal" style="--d:.22s">Music, files, your AI agents, messages and game stats in a little island at the top of your screen. Point at it and it opens up.</p>
         <div class="cta-row reveal" style="--d:.3s">
           <a class="btn btn-primary btn-lg" data-download href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases/latest">
             <svg class="ico"><use href="#i-win"/></svg>Download for Windows
@@ -293,18 +307,24 @@
       <div class="section-head reveal">
         <span class="eyebrow">Features</span>
         <h2>Everything in one island.</h2>
-        <p>Seven tabs, one tiny notch. It's there when you look up and gone when you don't.</p>
+        <p>Thirteen tabs, one tiny notch. It's there when you look up and gone when you don't.</p>
       </div>
 
       <div class="bento">
         <article class="card c-wide reveal">
-          <div class="num"><span class="grad-text">7</span><div><b>tabs</b><span>Ready the moment you point at the top.</span></div></div>
+          <div class="num"><span class="grad-text">13</span><div><b>tabs</b><span>Ready the moment you point at the top. Switch off the ones you don't need.</span></div></div>
           <div class="tabstrip" id="tabstrip">
             <span><svg><use href="#i-music"/></svg>Now Playing</span>
             <span><svg><use href="#i-folder"/></svg>Shelf</span>
+            <span><svg><use href="#i-bolt"/></svg>AI Agents</span>
             <span><svg><use href="#i-vol"/></svg>Volume</span>
             <span><svg><use href="#i-cal"/></svg>Calendar</span>
             <span><svg><use href="#i-clip"/></svg>Clipboard</span>
+            <span><svg><use href="#i-timer"/></svg>Notes and Focus</span>
+            <span><svg><use href="#i-sun"/></svg>Weather</span>
+            <span><svg><use href="#i-sliders"/></svg>Quick Settings</span>
+            <span><svg><use href="#i-search"/></svg>Search</span>
+            <span><svg><use href="#i-text"/></svg>Teleprompter</span>
             <span><svg><use href="#i-wifi"/></svg>Network</span>
             <span><svg><use href="#i-gauge"/></svg>Performance</span>
           </div>
@@ -317,7 +337,7 @@
 
         <article class="card reveal">
           <h3><svg class="h-ico"><use href="#i-music"/></svg>Now Playing</h3>
-          <p>Spotify, YouTube, any player. Title and a live waveform in the notch; skip, seek and mute on hover.</p>
+          <p>Spotify, YouTube, any player. Title, a live waveform and synced lyrics in the notch; skip, seek and mute on hover.</p>
           <div class="mini-player">
             <span class="art art-b big"></span>
             <div><strong>Midnight Arcade</strong><small>Pixel Hearts</small><div class="bar"><b></b></div></div>
@@ -339,7 +359,7 @@
 
         <article class="card c-keys reveal">
           <div class="num"><span class="grad-text">1</span><div><b>shortcut</b></div></div>
-          <p>Opens the island on whichever display your cursor is on, above every window. Even mid-drag.</p>
+          <p>Opens the island on whichever display your cursor is on, above every window. Even mid-drag. Then just type to search.</p>
           <div class="keys"><kbd>Win</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd class="wide">Space</kbd></div>
         </article>
 
@@ -354,8 +374,76 @@
           <p>Live speed and latency, plus Wi-Fi and Bluetooth switches without opening Settings.</p>
           <div class="speed"><div><small>DOWN</small><b data-down>48.2</b><em>Mb/s</em></div><div><small>PING</small><b data-ping>14</b><em>ms</em></div></div>
         </article>
+        <article class="card reveal">
+          <h3><svg class="h-ico"><use href="#i-timer"/></svg>Notes and focus</h3>
+          <p>To-dos, quick notes and a Pomodoro timer. The countdown rides along in the notch while you work.</p>
+          <div class="focus-demo">
+            <div class="pomo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" /><circle class="pomo-arc" cx="50" cy="50" r="42" /></svg><b>24:13</b></div>
+            <ul class="todo-mini"><li class="done">Reply to Ana</li><li>Ship the new build</li><li>Groceries</li></ul>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:.06s">
+          <h3><svg class="h-ico"><use href="#i-sun"/></svg>Weather</h3>
+          <p>Right now and the days ahead, from your city. Or put the temperature right in the notch.</p>
+          <div class="forecast">
+            <div><small>Today</small><i class="wx wx-sun"></i><b>31&deg;</b></div>
+            <div><small>Wed</small><i class="wx wx-cloud"></i><b>29&deg;</b></div>
+            <div><small>Thu</small><i class="wx wx-rain"></i><b>27&deg;</b></div>
+            <div><small>Fri</small><i class="wx wx-sun"></i><b>30&deg;</b></div>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:.12s">
+          <h3><svg class="h-ico"><use href="#i-sliders"/></svg>Quick settings</h3>
+          <p>Wi-Fi, Bluetooth, airplane mode, energy saver, mic, power mode and brightness. No trip to Settings.</p>
+          <div class="qs-tiles"><span class="on"><svg><use href="#i-wifi"/></svg>Wi-Fi</span><span class="on"><svg><use href="#i-bt"/></svg>Bluetooth</span><span><svg><use href="#i-leaf"/></svg>Saver</span></div>
+        </article>
+
+        <article class="card c-wide reveal">
+          <h3><svg class="h-ico"><use href="#i-search"/></svg>Search and terminal</h3>
+          <p>Find any app, a Shelf file or something you copied, do quick maths, or start with <kbd>&gt;</kbd> to run a command and see the output right in the notch.</p>
+          <div class="search-demo">
+            <div class="sd-box"><svg><use href="#i-search"/></svg><span class="sd-type"></span></div>
+            <div class="sd-out"></div>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:.06s">
+          <h3><svg class="h-ico"><use href="#i-text"/></svg>Teleprompter and lyrics</h3>
+          <p>Your script scrolls right under the camera on calls. And songs get synced lyrics, line by line.</p>
+          <div class="lyrics-demo"><span>City lights are fading slow</span><span class="cur">Hold on to the afterglow</span><span>We were never letting go</span></div>
+        </article>
       </div>
     </section>
+
+<!-- ========== LOOKS ========== -->
+    <section class="looks-sec" id="looks">
+      <div class="split split-rev">
+        <div class="look-anim reveal" aria-hidden="true">
+          <div class="look-screen">
+            <div class="lv-window lk-window"><div class="sa-bar"><i></i><i></i><i></i></div><div class="lv-lines"><i></i><i style="width:70%"></i><i style="width:45%"></i></div></div>
+            <div class="lk-island">
+              <span class="lk-left">Tuesday 1</span>
+              <span class="lk-right">84% <i class="lk-bat"></i></span>
+            </div>
+            <div class="lk-label"><span>Notch &middot; Solid &middot; green accent</span><span>Pill &middot; Glass &middot; teal accent</span><span>Pill &middot; Graphite &middot; JetBrains Mono</span><span>Notch &middot; Georgia &middot; rounder corners</span></div>
+          </div>
+        </div>
+        <div class="split-text reveal" style="--d:.08s">
+          <span class="eyebrow">New in 1.2</span>
+          <h2>Make it yours.</h2>
+          <p>Keep the classic notch attached to the top of the screen, or float it as a pill. Then pick the surface, colour and font that suit your setup.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Notch or Pill shape, Solid, Graphite or Glass surface</li>
+            <li><svg><use href="#i-check"/></svg>Your accent colour for the visualizer and timers, or match the album art</li>
+            <li><svg><use href="#i-check"/></svg>Any font installed on your PC, plus size and corner roundness</li>
+            <li><svg><use href="#i-check"/></svg>An island on every display, or just the one you choose</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ========== SHELF ========== -->
     <section class="shelf-sec" id="shelf">
@@ -383,15 +471,45 @@
       </div>
     </section>
 
+<!-- ========== LIVE ACTIVITIES ========== -->
+    <section class="live-sec" id="live">
+      <div class="split split-rev">
+        <div class="live-anim reveal" aria-hidden="true">
+          <div class="live-screen">
+            <div class="lv-window"><div class="sa-bar"><i></i><i></i><i></i></div><div class="lv-lines"><i></i><i></i><i style="width:60%"></i></div></div>
+            <div class="lv-island">
+              <div class="lv-toast lv-1"><span class="lv-badge lv-blue"><svg><use href="#i-bt"/></svg></span><div><strong>AirPods Pro</strong><small>Connected</small></div><em>82%</em></div>
+              <div class="lv-toast lv-2"><span class="lv-badge lv-green"><svg><use href="#i-msg"/></svg></span><div><strong>Arthur</strong><small>GG! Rematch tonight?</small></div><em>WhatsApp</em></div>
+              <div class="lv-toast lv-3"><span class="lv-badge lv-violet"><svg><use href="#i-down"/></svg></span><div><strong>Download finished</strong><small>holiday-photos.zip &middot; 48 MB</small></div></div>
+              <div class="lv-toast lv-4 lv-slim"><span class="lv-badge lv-green"><svg><use href="#i-keyboard"/></svg></span><div><strong>Caps Lock on</strong></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="split-text reveal" style="--d:.08s">
+          <span class="eyebrow">Live activities</span>
+          <h2>The little things,<br />right where you look.</h2>
+          <p>Headphones connect, a message lands, a download finishes. The notch grows for a moment to tell you, then tucks itself away. Even over a game.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Bluetooth devices with their battery level</li>
+            <li><svg><use href="#i-check"/></svg>WhatsApp, Discord, Teams and other notifications, with Open and Mute</li>
+            <li><svg><use href="#i-check"/></svg>Finished downloads, charger, volume, brightness, Caps Lock</li>
+            <li><svg><use href="#i-check"/></svg>Every one can be switched off in Settings</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
     <!-- ========== AI AGENTS ========== -->
     <section class="agents-sec" id="agents">
       <div class="split">
         <div class="split-text reveal">
           <span class="eyebrow">AI agents</span>
           <h2>Know the moment<br />your agent's done.</h2>
-          <p>Kick off a task in Claude Code or Codex, then go watch something. A little pill with a live timer rides along in the notch, right next to your music or video, and the notch tells you the second it finishes or needs you.</p>
+          <p>Kick off a task in Claude Code or Codex, then go watch something. A little pill with a live timer rides along in the notch, right next to your music or video. When Claude needs permission, answer right there. And the notch tells you the second it's done.</p>
           <ul class="ticks">
             <li><svg><use href="#i-check"/></svg>Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Aider and more</li>
+            <li><svg><use href="#i-check"/></svg><span><b>New:</b> approve Claude Code commands and edits from the notch with Allow, Deny or Terminal</span></li>
             <li><svg><use href="#i-check"/></svg>Works out of the box by spotting agent activity</li>
             <li><svg><use href="#i-check"/></svg>One click in Settings for instant, exact updates with the project and task</li>
             <li><svg><use href="#i-check"/></svg>Several agents at once, all listed in the AI Agents tab</li>
@@ -407,6 +525,11 @@
                 <span class="aa-title">Lo-fi beats to code to</span>
                 <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
               </div>
+              <div class="aa-ask">
+                <div class="aa-ask-top"><span class="aa-lock"><svg><use href="#i-lock"/></svg></span><div><strong>Claude wants to run a command</strong><small>portfolio-site &middot; Build the site</small></div></div>
+                <code>npm run build</code>
+                <div class="aa-btns"><span class="ok">Allow</span><span class="no">Deny</span><span>Terminal</span></div>
+              </div>
               <div class="aa-toast">
                 <span class="aa-check"><svg><use href="#i-check"/></svg></span>
                 <div><strong>Claude Code finished</strong><small>portfolio-site · Add a dark mode toggle</small></div>
@@ -420,10 +543,12 @@
     <!-- ========== GAMING ========== -->
     <section class="gaming" id="gaming">
       <div class="split split-rev">
-        <div class="game-screen reveal" aria-hidden="true">
+        <div class="game-anim reveal" aria-hidden="true">
+        <div class="game-screen">
           <div class="sun"></div><div class="mountains"></div><div class="grid-floor"></div>
           <div class="g-island"><span class="fps"><b data-fps>144</b> FPS</span><span class="c-stats">CPU <b data-cpu>34</b>% &nbsp; GPU <b data-gpu>91</b>%</span></div>
           <div class="g-hud"><span></span><span></span></div>
+        </div>
         </div>
         <div class="split-text reveal" style="--d:.08s">
           <span class="eyebrow">For gamers</span>
@@ -444,7 +569,7 @@
         <div class="reveal"><b class="grad-text" data-count="0" data-suffix="%">0%</b><span>CPU when idle</span></div>
         <div class="reveal" style="--d:.06s"><b class="grad-text" data-count="15" data-prefix="~" data-suffix=" MB">~15 MB</b><span>memory in the background</span></div>
         <div class="reveal" style="--d:.12s"><b class="grad-text" data-count="0">0</b><span>taskbar icons</span></div>
-        <div class="reveal" style="--d:.18s"><b class="grad-text" data-count="7">7</b><span>tabs you can switch off</span></div>
+        <div class="reveal" style="--d:.18s"><b class="grad-text" data-count="13">13</b><span>tabs you can switch off</span></div>
       </div>
       <div class="vis-modes reveal">
         <h3>You decide when it shows.</h3>
@@ -490,8 +615,11 @@
         <details class="reveal"><summary>Why does the FPS counter say it needs administrator?<svg><use href="#i-plus"/></svg></summary><div><p>Reading frame timings uses the same Windows event tracing as PresentMon, which requires admin rights. Use <b>Settings &rsaquo; Restart as administrator</b>, or turn on <b>Start as administrator</b> to launch that way at sign-in.</p></div></details>
         <details class="reveal"><summary>Does it show over fullscreen games?<svg><use href="#i-plus"/></svg></summary><div><p>Over borderless and windowed fullscreen, yes (the default in most modern games). Windows doesn't allow any overlay over exclusive fullscreen.</p></div></details>
         <details class="reveal"><summary>Which AI agents does it work with?<svg><use href="#i-plus"/></svg></summary><div><p>Out of the box it spots Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Aider, Goose and Qwen Code by their activity. For instant, exact updates with the project and task name, click <b>Connect</b> next to Claude Code or Codex in <b>Settings &rsaquo; AI agents</b>.</p></div></details>
+        <details class="reveal"><summary>How do I approve Claude Code from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>Click <b>Connect</b> next to Claude Code in <b>Settings &rsaquo; AI agents</b>. When Claude asks to run a command or edit a file, the notch shows the request with <b>Allow</b>, <b>Deny</b> and <b>Terminal</b>. If you don't answer in time, Claude simply asks in the terminal as usual.</p></div></details>
+        <details class="reveal"><summary>Can I reply to messages from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>You can read them there, even over a game, and click <b>Open</b> to jump into the app and reply. Windows doesn't let other apps type into a notification's reply box, so replies happen in the app itself. You can mute any app, or hide the message text.</p></div></details>
+        <details class="reveal"><summary>Do lyrics, weather or messages send my data anywhere?<svg><use href="#i-plus"/></svg></summary><div><p>Messages are read on your PC only. For lyrics, only the song title, artist and length go to LRCLIB, and lyrics are cached on your PC. For weather, only the city you type goes to Open-Meteo. Both are free and need no account, and you can switch each feature off.</p></div></details>
         <details class="reveal"><summary>Where do my Shelf files go?<svg><use href="#i-plus"/></svg></summary><div><p>Into a normal folder you pick in Settings, on any drive. Open it in Explorer whenever you like; removing an item sends it to the Recycle Bin.</p></div></details>
-        <details class="reveal"><summary>Can it sit on my second monitor?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. Pick the display in Settings. Win + Alt + Space always opens it on the display your cursor is on.</p></div></details>
+        <details class="reveal"><summary>Can it sit on my second monitor?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. By default every display gets its own island; turn that off in Settings to keep one on the display you choose. Win + Alt + Space always opens the island on the display your cursor is on.</p></div></details>
         <details class="reveal"><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div><p>Open <b>Settings &rsaquo; Apps</b>, find <b>SiNotch</b> and choose Uninstall. Your Shelf files are left untouched.</p></div></details>
       </div>
     </section>
@@ -503,6 +631,6 @@
     <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
-  <script src="/main.js" defer></script>
+  <script src="/main.js?v=1.2.0" defer></script>
 </body>
 </html>
