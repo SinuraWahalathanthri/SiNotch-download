@@ -5,7 +5,8 @@
 const crypto = require("crypto");
 const { redis, visitorId, isAdmin, send, readBody } = require("./_lib");
 
-const KINDS = ["idea", "bug", "love", "other"];
+const KINDS = ["idea", "bug", "love", "other", "pro"];
+const PLANS = { "7d": "7-day Trial", "30d": "30 days", "lifetime": "Lifetime" };
 const KEY = "feedback";        // a Redis list of JSON items, newest first
 const MAX_ITEMS = 5000;
 const PER_HOUR = 5;            // per visitor
@@ -29,7 +30,13 @@ async function submit(req, res) {
   const kind = KINDS.includes(b.kind) ? b.kind : "other";
   const message = String(b.message || "").trim().slice(0, 2000);
   const email = String(b.email || "").trim().slice(0, 200);
-  if (message.length < 3) return send(res, 400, { error: "Please write a little more." });
+  const plan = PLANS[b.plan] ? b.plan : "";
+  const name = String(b.name || "").trim().slice(0, 100);
+  if (kind === "pro") {
+    // Pro requests: the reply (with the key) goes to this email
+    if (!plan) return send(res, 400, { error: "Please pick a pass." });
+    if (!email) return send(res, 400, { error: "Please add your email so the key can reach you." });
+  } else if (message.length < 3) return send(res, 400, { error: "Please write a little more." });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { error: "That email doesn't look right." });
 
   const rl = `rl:feedback:${visitorId(req)}`;
@@ -40,6 +47,7 @@ async function submit(req, res) {
     id: crypto.randomBytes(8).toString("hex"),
     at: new Date().toISOString(),
     kind, message, email,
+    ...(kind === "pro" ? { plan, planName: PLANS[plan], name } : {}),
     country: String(req.headers["x-vercel-ip-country"] || ""),
     done: false,
   };

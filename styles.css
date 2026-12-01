@@ -1317,3 +1317,48 @@ details[open] > div > p { padding-bottom: 20px; }
 }
 
 @media (max-width: 1080px) { .split .calls-anim { order: 2; } }
+
+/* ---- SiNotch Pro pricing ---- */
+.pro-sec { padding-top: 60px; }
+.price-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 24px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: transform .25s var(--smooth), border-color .25s;
+}
+.price-card:hover { transform: translateY(-3px); border-color: rgba(197, 140, 255, .35); }
+.price-card.featured {
+  background: linear-gradient(180deg, rgba(255, 179, 64, .12), rgba(255, 106, 136, .06) 60%, var(--panel));
+  border-color: rgba(255, 154, 92, .55); box-shadow: 0 30px 80px -40px rgba(255, 106, 136, .6);
+}
+.pc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pc-top b { font-size: 1.12rem; }
+.pc-tag { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: var(--ink-2); }
+.pc-tag.hot { background: linear-gradient(90deg, #ffb340, #ff6a88); color: #1a1022; }
+.pc-tag.best { background: rgba(48, 209, 88, .18); color: var(--green); }
+.pc-price { display: flex; align-items: baseline; gap: 8px; }
+.pc-price span { font-size: clamp(2.4rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.pc-price small { color: var(--ink-3); font-size: .9rem; }
+.price-card p { margin: 0; color: var(--ink-2); flex: 1; }
+.pc-btn { justify-content: center; width: 100%; }
+.pro-incl { max-width: 980px; margin: 22px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: var(--ink-2); font-size: .93rem; }
+.pro-incl span { display: inline-flex; align-items: center; gap: 8px; }
+.pro-incl svg { width: 16px; height: 16px; color: #ffb340; }
+
+.pro-form { max-width: 720px; margin: 36px auto 0; padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 90px; }
+.pro-form.flash { animation: pf-flash 1.2s var(--smooth); }
+@keyframes pf-flash { 0% { box-shadow: 0 0 0 0 rgba(255, 154, 92, .6); } 100% { box-shadow: 0 0 0 18px rgba(255, 154, 92, 0); } }
+.pf-head h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.pf-head p { margin: 0; color: var(--ink-2); }
+.pf-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pf-plans input { position: absolute; opacity: 0; pointer-events: none; }
+.pf-plans span { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s; text-align: center; }
+.pf-plans em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: .9rem; }
+.pf-plans input:checked + span { background: rgba(255, 154, 92, .16); border-color: rgba(255, 154, 92, .7); }
+.pf-plans input:focus-visible + span { outline: 2px solid #ffb340; outline-offset: 2px; }
+.pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) {
+  .price-grid { grid-template-columns: 1fr; }
+  .pf-plans, .pf-row { grid-template-columns: 1fr; }
+}
+.links a.nav-pro { color: #ffb340; font-weight: 700; }

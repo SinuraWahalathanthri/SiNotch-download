@@ -87,6 +87,8 @@
     .k-bug { background: rgba(255, 69, 58, .16); color: var(--red); }
     .k-love { background: rgba(255, 55, 95, .16); color: var(--pink); }
     .k-other { background: rgba(255, 255, 255, .08); color: var(--ink-2); }
+    .k-pro { background: linear-gradient(90deg, #ffb340, #ff6a88); color: #1a1022; }
+    .plan { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #ffb340; }
     .msg { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); line-height: 1.55; }
     .msg .from { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .msg .from svg { width: 13px; height: 13px; flex: none; }
@@ -170,6 +172,7 @@
             <button data-k="bug">Bugs <em data-c="bug"></em></button>
             <button data-k="love">Love <em data-c="love"></em></button>
             <button data-k="other">Other <em data-c="other"></em></button>
+            <button data-k="pro">Pro requests <em data-c="pro"></em></button>
           </div>
           <label class="search"><svg><use href="#i-search"/></svg><input class="input" id="q" placeholder="Search messages and emails" /></label>
           <label class="toggle"><input type="checkbox" id="hideDone" />Hide done</label>
@@ -252,7 +255,7 @@
 
       const fmt = (n) => (n == null ? "-" : Number(n).toLocaleString());
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const label = { idea: "Idea", bug: "Bug", love: "Love", other: "Other" };
+      const label = { idea: "Idea", bug: "Bug", love: "Love", other: "Other", pro: "Pro" };
 
       function render() {
         const q = $("#q").value.trim().toLowerCase();
@@ -275,10 +278,10 @@
           return `
           <article class="row${i.done ? " done" : ""}">
             <div><span class="badge k-${esc(i.kind)}">${label[i.kind] || "Other"}</span>${i.done ? `<div class="done-pill"><svg width="12" height="12"><use href="#i-check"/></svg>Done</div>` : ""}</div>
-            <div class="msg">${esc(i.message)}${i.email ? `<div class="from"><svg><use href="#i-mail"/></svg>${esc(i.email)}</div>` : ""}</div>
+            <div class="msg">${i.kind === "pro" ? `<b>${esc(i.name || "Someone")}</b> wants <span class="plan">${esc(i.planName || i.plan)}</span>${i.message ? "<br>" + esc(i.message) : ""}` : esc(i.message)}${i.email ? `<div class="from"><svg><use href="#i-mail"/></svg>${esc(i.email)}</div>` : ""}</div>
             <div class="when">${d.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}<small>${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}${i.country ? ` · ${esc(i.country)}` : ""}</small></div>
             <div class="actions">
-              ${i.email ? `<a class="btn sm" href="mailto:${esc(i.email)}?subject=${encodeURIComponent("Your SiNotch feedback")}">Reply</a>` : ""}
+              ${i.email ? `<a class="btn sm" href="mailto:${esc(i.email)}?subject=${encodeURIComponent(i.kind === "pro" ? "Your SiNotch Pro key (" + (i.planName || "") + ")" : "Your SiNotch feedback")}">Reply</a>` : ""}
               <button class="btn sm" data-done="${esc(i.id)}" data-v="${i.done ? 0 : 1}">${i.done ? "Reopen" : "Mark done"}</button>
               <button class="btn sm danger" data-del="${esc(i.id)}">Delete</button>
             </div>
@@ -339,6 +342,7 @@
             { id: "2", at: new Date(now - 7 * h).toISOString(), kind: "bug", message: "On my second monitor the island sometimes appears a few pixels lower than on the main one.", email: "", country: "IN", done: false },
             { id: "3", at: new Date(now - 26 * h).toISOString(), kind: "love", message: "Honestly the best Windows app I've installed this year. The lyrics in the notch are so good.", email: "", country: "GB", done: true },
             { id: "4", at: new Date(now - 50 * h).toISOString(), kind: "idea", message: "A Spotify queue view in the Now Playing tab, please!", email: "marco@example.com", country: "IT", done: false },
+            { id: "6", at: new Date(now - 1 * h).toISOString(), kind: "pro", plan: "lifetime", planName: "Lifetime", name: "Ravi", message: "Can I pay by bank transfer?", email: "ravi@example.com", country: "LK", done: false },
             { id: "5", at: new Date(now - 80 * h).toISOString(), kind: "other", message: "Is there a way to move the island to the bottom of the screen?", email: "", country: "US", done: false },
           ],
         };

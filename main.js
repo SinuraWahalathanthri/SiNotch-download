@@ -599,3 +599,39 @@
     } finally { send.disabled = false; }
   });
 })();
+
+// SiNotch Pro: pick a pass, then request a key (lands in the admin inbox)
+(() => {
+  const form = document.getElementById("proForm");
+  if (!form) return;
+  const status = document.getElementById("proStatus");
+  document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
+    const r = form.querySelector(`input[name=plan][value="${b.dataset.pick}"]`);
+    if (r) r.checked = true;
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.classList.remove("flash"); void form.offsetWidth; form.classList.add("flash");
+    setTimeout(() => form.querySelector("input[name=email]")?.focus({ preventScroll: true }), 500);
+  }));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data.kind = "pro";
+    status.className = "cm-status";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "")) { status.textContent = "Please add a valid email so your key can reach you."; status.classList.add("err"); return; }
+    const send = form.querySelector("button[type=submit]");
+    send.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again.");
+      form.reset();
+      form.querySelector('input[name=plan][value="30d"]').checked = true;
+      status.textContent = "Thanks! Check your email soon for how to pay and your key.";
+      status.classList.add("ok");
+    } catch (err) {
+      status.textContent = err.message;
+      status.classList.add("err");
+    } finally { send.disabled = false; }
+  });
+})();
