@@ -5,7 +5,7 @@
   // ------------------------------------------------------------------ config
   const REPO = "SinuraWahalathanthri/SiNotch-download";
   const CONFIG = {
-    version: "1.2.0",
+    version: "1.3.0",
     size: "70 MB",
     setup: `https://github.com/${REPO}/releases/latest/download/SiNotch-Setup.exe`,
     portable: `https://github.com/${REPO}/releases/latest/download/SiNotch-portable.zip`,
@@ -485,4 +485,19 @@
     current = i;
     try { await play(chip.dataset.scene, id); } catch { /* replaced */ }
   }));
+})();
+
+// Home tab demo: the event editor's mini month (December 2026, today = 1st)
+(() => {
+  const grid = document.getElementById("hmGrid");
+  if (!grid) return;
+  const html = ["S", "M", "T", "W", "T", "F", "S"].map((d) => `<span class="dow">${d}</span>`);
+  const first = new Date(2026, 11, 1).getDay();
+  for (let i = 0; i < 35; i++) {
+    const day = i - first + 1;
+    if (day < 1) html.push(`<span class="out">${30 + day}</span>`);
+    else if (day > 31) html.push(`<span class="out">${day - 31}</span>`);
+    else html.push(`<span${day === 1 ? ' class="sel"' : ""}>${day}</span>`);
+  }
+  grid.innerHTML = html.join("");
 })();
