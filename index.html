@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=1.4.0" />
+  <link rel="stylesheet" href="/styles.css?v=1.4.1" />
 </head>
 <body>
   <!-- Icon sprite (no emoji anywhere) -->
@@ -62,6 +62,8 @@
       <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4z"/></symbol>
       <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 8.5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM12 10.5v8M4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2M9.5 5 8 3M14.5 5 16 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 3.5c.5-.3 1.1-.2 1.5.2l2.2 2.6c.4.5.4 1.2 0 1.7l-1.2 1.5a11 11 0 0 0 5.4 5.4l1.5-1.2c.5-.4 1.2-.4 1.7 0l2.6 2.2c.4.4.5 1 .2 1.5l-1 1.8c-.5.8-1.4 1.2-2.3 1C10.6 19.3 4.7 13.4 3.8 6.8c-.2-.9.2-1.8 1-2.3z"/></symbol>
+      <symbol id="i-phone-down" viewBox="0 0 24 24"><path fill="currentColor" d="M12 8.5c-3.4 0-6.6 1-8.9 2.8-.5.4-.7 1-.5 1.6l.8 2.2c.2.6.8 1 1.4.9l2.9-.4c.6-.1 1.1-.6 1.2-1.2l.2-1.8a10 10 0 0 1 5.8 0l.2 1.8c.1.6.6 1.1 1.2 1.2l2.9.4c.6.1 1.2-.3 1.4-.9l.8-2.2c.2-.6 0-1.2-.5-1.6C18.6 9.5 15.4 8.5 12 8.5z"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4A1.5 1.5 0 0 1 6.5 2.5z" opacity=".95"/><path d="M14 2.5V6a1.5 1.5 0 0 0 1.5 1.5H19" fill="#000" opacity=".25"/></symbol>
     </defs>
@@ -81,6 +83,7 @@
       <a href="#looks" class="lp">Looks</a>
       <a href="#agents">AI agents</a>
       <a href="#live" class="lp">Live</a>
+      <a href="#calls">Calls</a>
       <a href="#gaming" class="lp2">Gaming</a>
       <a href="#community">Feedback</a>
       <a href="#faq">FAQ</a>
@@ -587,7 +590,7 @@
           <p>Headphones connect, a message lands, a download finishes. The notch grows for a moment to tell you, then tucks itself away. Even over a game.</p>
           <ul class="ticks">
             <li><svg><use href="#i-check"/></svg>Bluetooth devices with their battery level</li>
-            <li><svg><use href="#i-check"/></svg>WhatsApp, Discord, Teams and other notifications, with Open and Mute</li>
+            <li><svg><use href="#i-check"/></svg>WhatsApp, Discord, Teams and other messages. Open goes straight to that chat, or reply right from the notch</li>
             <li><svg><use href="#i-check"/></svg>Finished downloads, charger, volume, brightness, Caps Lock</li>
             <li><svg><use href="#i-check"/></svg>Every one can be switched off in Settings</li>
           </ul>
@@ -595,6 +598,61 @@
       </div>
     </section>
 
+
+<!-- ========== CALLS ========== -->
+    <section class="calls-sec" id="calls">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="eyebrow">New in 1.4</span>
+          <h2>Pick up without<br />looking away.</h2>
+          <p>Someone calls on WhatsApp while you're deep in a game or a doc. The notch shows who it is with big Decline and Accept buttons, just like on a phone. Then the call lives in a tiny pill, one click from everything you need.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Accept or decline WhatsApp calls right from the notch</li>
+            <li><svg><use href="#i-check"/></svg>See their voice and yours as live sound bars</li>
+            <li><svg><use href="#i-check"/></svg>Mute, change the call volume, jump to the call or hang up</li>
+            <li><svg><use href="#i-check"/></svg>A call pill that's always one click away, even when hidden</li>
+            <li><svg><use href="#i-check"/></svg>Group calls too, in a Minimal or Glow style</li>
+          </ul>
+        </div>
+        <div class="calls-anim reveal" style="--d:.1s" aria-hidden="true">
+          <div class="cl-screen">
+            <div class="lv-window cl-window"><div class="sa-bar"><i></i><i></i><i></i></div><div class="lv-lines"><i></i><i style="width:75%"></i><i style="width:55%"></i></div></div>
+            <div class="cl-island">
+              <!-- 1: ringing -->
+              <div class="cl-ring">
+                <span class="cl-av">A</span>
+                <div class="cl-who"><b>Akki</b><small><i class="cl-wa"></i>WhatsApp audio</small></div>
+                <span class="cl-btn cl-red"><svg><use href="#i-phone-down"/></svg></span>
+                <span class="cl-btn cl-green"><svg><use href="#i-phone"/></svg></span>
+              </div>
+              <!-- 2: on the call -->
+              <div class="cl-card">
+                <div class="cl-head">
+                  <span class="cl-av sm">A</span>
+                  <div class="cl-who"><b>Akki</b><small><i class="cl-dot"></i><em class="cl-time"></em> WhatsApp</small></div>
+                </div>
+                <div class="cl-wave">
+                  <span class="cl-lab">THEM</span><div class="cl-bars them"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="cl-lab">YOU</span><div class="cl-bars you"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="cl-ctrls">
+                  <span class="cl-btn sm"><svg><use href="#i-mic"/></svg></span>
+                  <span class="cl-vol"><svg><use href="#i-vol"/></svg><i></i></span>
+                  <span class="cl-btn sm"><svg><use href="#i-arrow"/></svg></span>
+                  <span class="cl-btn sm cl-red"><svg><use href="#i-phone-down"/></svg></span>
+                </div>
+              </div>
+              <!-- 3: back to the notch, with the call pill -->
+              <div class="cl-compact">
+                <span class="cl-pill"><svg><use href="#i-phone"/></svg><em>1:12</em><span class="cl-mini"><i></i><i></i><i></i><i></i></span></span>
+                <span class="cl-right">84% <i class="lk-bat"></i></span>
+              </div>
+            </div>
+            <div class="cl-cursor"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ========== AI AGENTS ========== -->
     <section class="agents-sec" id="agents">
@@ -757,7 +815,8 @@
         <details class="reveal"><summary>Does it show over fullscreen games?<svg><use href="#i-plus"/></svg></summary><div><p>Over borderless and windowed fullscreen, yes (the default in most modern games). Windows doesn't allow any overlay over exclusive fullscreen.</p></div></details>
         <details class="reveal"><summary>Which AI agents does it work with?<svg><use href="#i-plus"/></svg></summary><div><p>Out of the box it spots Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Aider, Goose and Qwen Code by their activity. For instant, exact updates with the project and task name, click <b>Connect</b> next to Claude Code or Codex in <b>Settings &rsaquo; AI agents</b>.</p></div></details>
         <details class="reveal"><summary>How do I approve Claude Code from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>Click <b>Connect</b> next to Claude Code in <b>Settings &rsaquo; AI agents</b>. When Claude asks to run a command or edit a file, the notch shows the request with <b>Allow</b>, <b>Deny</b> and <b>Terminal</b>. If you don't answer in time, Claude simply asks in the terminal as usual.</p></div></details>
-        <details class="reveal"><summary>Can I reply to messages from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>You can read them there, even over a game, and click <b>Open</b> to jump into the app and reply. Windows doesn't let other apps type into a notification's reply box, so replies happen in the app itself. You can mute any app, or hide the message text.</p></div></details>
+        <details class="reveal"><summary>Can I reply to messages from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>Yes, for apps whose notifications have a reply box, like WhatsApp: press <b>Reply</b>, type, and hit Enter. <b>Open</b> takes you straight to that chat. You can mute any app, or hide the message text.</p></div></details>
+        <details class="reveal"><summary>Can I answer calls from the notch?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. When WhatsApp rings, the notch shows who's calling with <b>Decline</b> and <b>Accept</b>. During the call a small pill shows the timer; click it to mute, change the call volume, open the call or hang up. Discord, Teams and Telegram calls get the call pill and controls too. Turn it off, or pick the Minimal or Glow style, in <b>Settings &rsaquo; Live activities</b>.</p></div></details>
         <details class="reveal"><summary>Do lyrics, weather or messages send my data anywhere?<svg><use href="#i-plus"/></svg></summary><div><p>Messages are read on your PC only. For lyrics, only the song title, artist and length go to LRCLIB, and lyrics are cached on your PC. For weather, only the city you type goes to Open-Meteo. Both are free and need no account, and you can switch each feature off.</p></div></details>
         <details class="reveal"><summary>Does it work with Google Calendar?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. In <b>Settings &rsaquo; Home tab</b>, paste your calendar's <b>secret address in iCal format</b> (from Google Calendar's settings) and your events appear on the Home tab. There's no Google sign-in, and Outlook and iCloud links work too. To add an event, press <b>+</b>, fill it in, then choose <b>Add to Google Calendar</b>: Google opens with everything filled in, so you just press Save.</p></div></details>
         <details class="reveal"><summary>Where do my Shelf files go?<svg><use href="#i-plus"/></svg></summary><div><p>Into a normal folder you pick in Settings, on any drive. Open it in Explorer whenever you like; removing an item sends it to the Recycle Bin.</p></div></details>
@@ -774,6 +833,6 @@
     <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
-  <script src="/main.js?v=1.4.0" defer></script>
+  <script src="/main.js?v=1.4.1" defer></script>
 </body>
 </html>
