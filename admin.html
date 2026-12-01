@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SiNotch Feedback</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0718; --panel: #170f33; --line: rgba(196, 170, 255, .14); --ink: #f5f2ff;
+      --ink-2: rgba(236, 230, 255, .72); --ink-3: rgba(236, 230, 255, .46); --accent: #8e3cf2; --green: #30d158;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    header img { width: 36px; height: 36px; border-radius: 9px; }
+    h1 { font-size: 1.5rem; margin: 0; }
+    header button { margin-left: auto; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .login { max-width: 420px; margin: 12vh auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .login p { color: var(--ink-2); margin: 0; font-size: .92rem; }
+    input, select { font: inherit; color: var(--ink); background: rgba(255, 255, 255, .06); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    button { font: inherit; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, .1); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+    button.primary { background: var(--accent); }
+    button:hover { filter: brightness(1.15); }
+    .err { color: #ff6961; font-size: .9rem; min-height: 1.2em; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .stats b { display: block; font-size: 1.8rem; letter-spacing: -.03em; }
+    .stats span { color: var(--ink-3); font-size: .85rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .chip { background: rgba(255, 255, 255, .06); border-radius: 20px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
+    .chip.on { background: var(--accent); }
+    .bar input { flex: 1; min-width: 180px; }
+    .item { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    .item.done { opacity: .5; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--ink-3); font-size: .8rem; margin-bottom: 8px; }
+    .kind { font-weight: 800; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+    .k-idea { background: rgba(10, 132, 255, .2); color: #4aa8ff; }
+    .k-bug { background: rgba(255, 69, 58, .2); color: #ff6961; }
+    .k-love { background: rgba(255, 55, 95, .2); color: #ff7c9c; }
+    .k-other { background: rgba(255, 255, 255, .1); color: var(--ink-2); }
+    .msg { white-space: pre-wrap; line-height: 1.5; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 6px; margin-top: 10px; }
+    .actions button, .actions a { font-size: .8rem; padding: 6px 10px; }
+    .actions a { color: var(--ink); background: rgba(255, 255, 255, .1); border-radius: 10px; text-decoration: none; font-weight: 700; }
+    .empty { text-align: center; color: var(--ink-3); padding: 40px 0; }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="login panel" id="login">
+      <h1>SiNotch feedback</h1>
+      <p>Enter your admin key (the <b>ADMIN_KEY</b> you set in Vercel). It's remembered on this device only.</p>
+      <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" />
+      <button class="primary" id="go">Open</button>
+      <div class="err" id="loginErr"></div>
+    </section>
+
+    <section id="app" hidden>
+      <header>
+        <img src="/assets/icon-256.png" alt="" />
+        <h1>Feedback</h1>
+        <button id="refresh">Refresh</button>
+        <button id="logout">Sign out</button>
+      </header>
+      <div class="stats">
+        <div><b id="sDown">-</b><span>downloads</span></div>
+        <div><b id="sSup">-</b><span>supporters</span></div>
+        <div><b id="sAll">-</b><span>messages</span></div>
+        <div><b id="sOpen">-</b><span>still open</span></div>
+      </div>
+      <div class="bar" id="filters">
+        <button class="chip on" data-k="">All</button>
+        <button class="chip" data-k="idea">Ideas</button>
+        <button class="chip" data-k="bug">Bugs</button>
+        <button class="chip" data-k="love">Love</button>
+        <button class="chip" data-k="other">Other</button>
+        <input id="q" placeholder="Search messages" />
+        <label class="chip"><input type="checkbox" id="hideDone" /> Hide done</label>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      let key = "", items = [], kind = "";
+      try { key = localStorage.getItem("sinotch-admin") || ""; } catch {}
+
+      const api = async (method, url, body) => {
+        const r = await fetch(url, {
+          method, headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw Object.assign(new Error(data.error || `Error ${r.status}`), { status: r.status });
+        return data;
+      };
+
+      async function load() {
+        try {
+          const [fb, stats] = await Promise.all([api("GET", "/api/feedback"), fetch("/api/stats").then((r) => r.json()).catch(() => ({}))]);
+          items = fb.items || [];
+          $("#login").hidden = true; $("#app").hidden = false;
+          $("#sDown").textContent = stats.downloads ?? "-";
+          $("#sSup").textContent = fb.supporters ?? "-";
+          render();
+        } catch (e) {
+          $("#app").hidden = true; $("#login").hidden = false;
+          $("#loginErr").textContent = e.status === 401 ? "That key didn't work." : e.message;
+        }
+      }
+
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const label = { idea: "Idea", bug: "Bug", love: "Love it", other: "Other" };
+
+      function render() {
+        const q = $("#q").value.trim().toLowerCase();
+        const hideDone = $("#hideDone").checked;
+        $("#sAll").textContent = items.length;
+        $("#sOpen").textContent = items.filter((i) => !i.done).length;
+        const shown = items.filter((i) => (!kind || i.kind === kind) && (!hideDone || !i.done) && (!q || i.message.toLowerCase().includes(q) || (i.email || "").toLowerCase().includes(q)));
+        $("#list").innerHTML = shown.length ? shown.map((i) => `
+          <article class="item${i.done ? " done" : ""}">
+            <div class="meta">
+              <span class="kind k-${esc(i.kind)}">${label[i.kind] || "Other"}</span>
+              <span>${new Date(i.at).toLocaleString()}</span>
+              ${i.country ? `<span>${esc(i.country)}</span>` : ""}
+              ${i.email ? `<span>${esc(i.email)}</span>` : ""}
+            </div>
+            <div class="msg">${esc(i.message)}</div>
+            <div class="actions">
+              <button data-done="${esc(i.id)}" data-v="${i.done ? 0 : 1}">${i.done ? "Reopen" : "Mark done"}</button>
+              ${i.email ? `<a href="mailto:${esc(i.email)}?subject=${encodeURIComponent("Your SiNotch feedback")}">Reply</a>` : ""}
+              <button data-del="${esc(i.id)}">Delete</button>
+            </div>
+          </article>`).join("") : `<div class="empty">${items.length ? "Nothing matches." : "No feedback yet."}</div>`;
+      }
+
+      $("#go").onclick = () => { key = $("#key").value.trim(); try { localStorage.setItem("sinotch-admin", key); } catch {} load(); };
+      $("#key").onkeydown = (e) => { if (e.key === "Enter") $("#go").click(); };
+      $("#logout").onclick = () => { try { localStorage.removeItem("sinotch-admin"); } catch {} key = ""; $("#app").hidden = true; $("#login").hidden = false; };
+      $("#refresh").onclick = load;
+      $("#q").oninput = render;
+      $("#hideDone").onchange = render;
+      $("#filters").onclick = (e) => {
+        const b = e.target.closest("[data-k]"); if (!b) return;
+        kind = b.dataset.k;
+        document.querySelectorAll("[data-k]").forEach((x) => x.classList.toggle("on", x === b));
+        render();
+      };
+      $("#list").onclick = async (e) => {
+        const d = e.target.closest("[data-done]"), x = e.target.closest("[data-del]");
+        try {
+          if (d) { await api("PATCH", `/api/feedback?id=${d.dataset.done}`, { done: d.dataset.v === "1" }); const it = items.find((i) => i.id === d.dataset.done); if (it) it.done = d.dataset.v === "1"; render(); }
+          if (x && confirm("Delete this message?")) { await api("DELETE", `/api/feedback?id=${x.dataset.del}`); items = items.filter((i) => i.id !== x.dataset.del); render(); }
+        } catch (err) { alert(err.message); }
+      };
+
+      if (key) load();
+    })();
+  </script>
+</body>
+</html>

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=1.3.0" />
+  <link rel="stylesheet" href="/styles.css?v=1.3.1" />
 </head>
 <body>
   <!-- Icon sprite (no emoji anywhere) -->
@@ -60,6 +60,8 @@
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
       <symbol id="i-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-2l-8-5V4a1.5 1.5 0 0 0-3 0v4.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></symbol>
       <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4z"/></symbol>
+      <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 8.5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM12 10.5v8M4 12h4M16 12h4M5 7l3 2M19 7l-3 2M5 18l3-2M19 18l-3-2M9.5 5 8 3M14.5 5 16 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4A1.5 1.5 0 0 1 6.5 2.5z" opacity=".95"/><path d="M14 2.5V6a1.5 1.5 0 0 0 1.5 1.5H19" fill="#000" opacity=".25"/></symbol>
     </defs>
@@ -74,14 +76,13 @@
       <span>SiNotch</span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#demo">Try it</a>
       <a href="#features">Features</a>
-      <a href="#home">Home</a>
-      <a href="#looks">Looks</a>
-      <a href="#shelf">Shelf</a>
+      <a href="#home">Home tab</a>
+      <a href="#looks" class="lp">Looks</a>
       <a href="#agents">AI agents</a>
-      <a href="#live">Live</a>
-      <a href="#gaming">Gaming</a>
+      <a href="#live" class="lp">Live</a>
+      <a href="#gaming" class="lp2">Gaming</a>
+      <a href="#community">Feedback</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-small btn-primary" data-download href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases/latest">
@@ -121,7 +122,7 @@
           </a>
           <a class="btn btn-ghost btn-lg" href="#demo">See it in action <span class="bob">&darr;</span></a>
         </div>
-        <p class="fine reveal" style="--d:.36s">Version <span data-version>1.3.0</span> &nbsp;·&nbsp; Windows 10 &amp; 11 &nbsp;·&nbsp; x64 &nbsp;·&nbsp; <span data-size>70 MB</span></p>
+        <p class="fine reveal" style="--d:.36s">Version <span data-version>1.3.0</span> &nbsp;·&nbsp; Windows 10 &amp; 11 &nbsp;·&nbsp; x64 &nbsp;·&nbsp; <span data-size>70 MB</span><span class="dl-count" data-dl-hero hidden> &nbsp;·&nbsp; <b data-dl-num></b> downloads</span></p>
       </div>
     </section>
 
@@ -302,8 +303,8 @@
     <!-- ========== MARQUEE ========== -->
     <div class="marquee" aria-hidden="true">
       <div class="track">
-        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
-        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>~0% CPU</span>
+        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>&lt;1% CPU</span>
+        <span>Now Playing</span><span>Live waveform</span><span>AI agent pill</span><span>File Shelf</span><span>Clipboard history</span><span>Per-app volume</span><span>Calendar</span><span>Wi-Fi &amp; Bluetooth</span><span>FPS counter</span><span>Multi-monitor</span><span>Win + Alt + Space</span><span>Hide over windows</span><span>&lt;1% CPU</span>
       </div>
     </div>
 
@@ -337,8 +338,8 @@
         </article>
 
         <article class="card c-tall reveal" style="--d:.06s">
-          <div class="num"><span class="grad-text">0%</span><div><b>CPU at idle</b><span>Event-driven. Nothing polls when nobody's looking.</span></div></div>
-          <div class="flatline"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L40 50 L48 30 L56 50 L200 50" /></svg><small>~15 MB RAM · below-normal priority</small></div>
+          <div class="num"><span class="grad-text">&lt;1%</span><div><b>CPU at idle</b><span>Event-driven. Nothing polls when nobody's looking.</span></div></div>
+          <div class="flatline"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L40 50 L48 30 L56 50 L200 50" /></svg><small>~0.5% CPU · ~75 MB RAM · below-normal priority</small></div>
         </article>
 
         <article class="card reveal">
@@ -661,10 +662,10 @@
     <!-- ========== LIGHT ========== -->
     <section class="light">
       <div class="stats-row">
-        <div class="reveal"><b class="grad-text" data-count="0" data-suffix="%">0%</b><span>CPU when idle</span></div>
-        <div class="reveal" style="--d:.06s"><b class="grad-text" data-count="15" data-prefix="~" data-suffix=" MB">~15 MB</b><span>memory in the background</span></div>
+        <div class="reveal"><b class="grad-text" data-count="0.5" data-decimals="1" data-prefix="~" data-suffix="%">~0.5%</b><span>CPU when idle</span></div>
+        <div class="reveal" style="--d:.06s"><b class="grad-text" data-count="75" data-prefix="~" data-suffix=" MB">~75 MB</b><span>memory in the background</span></div>
         <div class="reveal" style="--d:.12s"><b class="grad-text" data-count="0">0</b><span>taskbar icons</span></div>
-        <div class="reveal" style="--d:.18s"><b class="grad-text" data-count="13">13</b><span>tabs you can switch off</span></div>
+        <div class="reveal" style="--d:.18s"><b class="grad-text" data-count="14">14</b><span>tabs you can switch off</span></div>
       </div>
       <div class="vis-modes reveal">
         <h3>You decide when it shows.</h3>
@@ -673,6 +674,51 @@
           <div class="mode"><span class="m-ico"><svg><use href="#i-folder"/></svg></span><b>Only on the desktop</b><small>Slides away when you focus an app.</small></div>
           <div class="mode"><span class="m-ico"><svg><use href="#i-keyboard"/></svg></span><b>Only with the shortcut</b><small>Invisible until you press Win + Alt + Space.</small></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== COMMUNITY ========== -->
+    <section class="community" id="community">
+      <div class="section-head reveal">
+        <span class="eyebrow">Built with you</span>
+        <h2>Made better by the<br />people who use it.</h2>
+        <p>SiNotch is made by one person, and every new feature starts with someone asking for it. Tell me what you'd love next, or what's bugging you.</p>
+      </div>
+      <div class="cm-grid">
+        <div class="cm-side reveal">
+          <div class="cm-stat">
+            <b class="grad-text" id="supCount">0</b>
+            <span id="supLabel">supporters so far</span>
+          </div>
+          <div class="cm-stat" id="dlStat" hidden>
+            <b class="grad-text" id="dlCount">0</b>
+            <span>downloads</span>
+          </div>
+          <button class="btn btn-primary cm-support" id="supportBtn" type="button">
+            <svg class="ico"><use href="#i-heart"/></svg><span>I support SiNotch</span>
+          </button>
+          <small class="cm-note" id="supNote">One tap, no account. It just tells me people want more.</small>
+        </div>
+        <form class="cm-form reveal" id="fbForm" style="--d:.08s" novalidate>
+          <div class="cm-kinds" role="radiogroup" aria-label="What is it about?">
+            <label><input type="radio" name="kind" value="idea" checked /><span><svg><use href="#i-bolt"/></svg>Idea</span></label>
+            <label><input type="radio" name="kind" value="bug" /><span><svg><use href="#i-bug"/></svg>Bug</span></label>
+            <label><input type="radio" name="kind" value="love" /><span><svg><use href="#i-heart"/></svg>Love it</span></label>
+            <label><input type="radio" name="kind" value="other" /><span><svg><use href="#i-msg"/></svg>Other</span></label>
+          </div>
+          <label class="cm-field"><span>Your message</span>
+            <textarea name="message" rows="5" maxlength="2000" required placeholder="It'd be amazing if the notch could..."></textarea>
+          </label>
+          <label class="cm-field"><span>Email <em>(optional, only if you'd like a reply)</em></span>
+            <input name="email" type="email" maxlength="200" placeholder="you@example.com" autocomplete="email" />
+          </label>
+          <label class="cm-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          <div class="cm-send">
+            <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-arrow"/></svg>Send feedback</button>
+            <span class="cm-status" id="fbStatus" role="status"></span>
+          </div>
+          <small class="cm-note">Only your message (and email, if you add one) is saved. Read by me, never shared.</small>
+        </form>
       </div>
     </section>
 
@@ -705,7 +751,7 @@
       <div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered.</h2></div>
       <div class="faq-list">
         <details class="reveal"><summary>Is SiNotch free?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. Download it, install it, keep it.</p></div></details>
-        <details class="reveal"><summary>Will it slow down my games?<svg><use href="#i-plus"/></svg></summary><div><p>No. SiNotch sits at roughly 0% CPU when idle, runs below normal priority so games always win, and only turns its performance counters on while you're looking at them.</p></div></details>
+        <details class="reveal"><summary>Will it slow down my games?<svg><use href="#i-plus"/></svg></summary><div><p>No. SiNotch uses about 0.5% CPU and around 75 MB of memory when idle, runs below normal priority so games always win, and only turns its performance counters on while you're looking at them.</p></div></details>
         <details class="reveal"><summary>Windows SmartScreen warned me. Is it safe?<svg><use href="#i-plus"/></svg></summary><div><p>SmartScreen warns about apps that aren't code-signed yet. Choose <b>More info</b> and then <b>Run anyway</b>. SiNotch installs only for your account and never asks for admin rights.</p></div></details>
         <details class="reveal"><summary>Why does the FPS counter say it needs administrator?<svg><use href="#i-plus"/></svg></summary><div><p>Reading frame timings uses the same Windows event tracing as PresentMon, which requires admin rights. Use <b>Settings &rsaquo; Restart as administrator</b>, or turn on <b>Start as administrator</b> to launch that way at sign-in.</p></div></details>
         <details class="reveal"><summary>Does it show over fullscreen games?<svg><use href="#i-plus"/></svg></summary><div><p>Over borderless and windowed fullscreen, yes (the default in most modern games). Windows doesn't allow any overlay over exclusive fullscreen.</p></div></details>
@@ -716,6 +762,7 @@
         <details class="reveal"><summary>Does it work with Google Calendar?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. In <b>Settings &rsaquo; Home tab</b>, paste your calendar's <b>secret address in iCal format</b> (from Google Calendar's settings) and your events appear on the Home tab. There's no Google sign-in, and Outlook and iCloud links work too. To add an event, press <b>+</b>, fill it in, then choose <b>Add to Google Calendar</b>: Google opens with everything filled in, so you just press Save.</p></div></details>
         <details class="reveal"><summary>Where do my Shelf files go?<svg><use href="#i-plus"/></svg></summary><div><p>Into a normal folder you pick in Settings, on any drive. Open it in Explorer whenever you like; removing an item sends it to the Recycle Bin.</p></div></details>
         <details class="reveal"><summary>Can it sit on my second monitor?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. By default every display gets its own island; turn that off in Settings to keep one on the display you choose. Win + Alt + Space always opens the island on the display your cursor is on.</p></div></details>
+        <details class="reveal"><summary>How can I suggest a feature or report a bug?<svg><use href="#i-plus"/></svg></summary><div><p>Use the <a href="#community">feedback form</a> on this page. Every message is read, and many features in SiNotch started as someone's suggestion. Add your email if you'd like a reply.</p></div></details>
         <details class="reveal"><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div><p>Open <b>Settings &rsaquo; Apps</b>, find <b>SiNotch</b> and choose Uninstall. Your Shelf files are left untouched.</p></div></details>
       </div>
     </section>
@@ -727,6 +774,6 @@
     <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
-  <script src="/main.js?v=1.3.0" defer></script>
+  <script src="/main.js?v=1.3.1" defer></script>
 </body>
 </html>

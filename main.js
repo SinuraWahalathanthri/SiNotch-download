@@ -207,11 +207,12 @@
     if (counters.has(elm)) return;
     counters.add(elm);
     const to = +elm.dataset.count, pre = elm.dataset.prefix || "", suf = elm.dataset.suffix || "";
+    const dec = +(elm.dataset.decimals || 0);
     if (!to || reduceMotion) return;
     const t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
-      elm.textContent = `${pre}${Math.round(to * e)}${suf}`;
+      elm.textContent = `${pre}${(to * e).toFixed(dec)}${suf}`;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -500,4 +501,101 @@
     else html.push(`<span${day === 1 ? ' class="sel"' : ""}>${day}</span>`);
   }
   grid.innerHTML = html.join("");
+})();
+
+// Community: supporters, downloads (shown once there are enough) and feedback.
+(() => {
+  const SHOW_DOWNLOADS_FROM = 100; // the download count appears on the site once it reaches this
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem("sinotch-community") || "{}"); } catch {}
+  const remember = (k, v) => { stored[k] = v; try { localStorage.setItem("sinotch-community", JSON.stringify(stored)); } catch {} };
+
+  // Count up from zero the first time a number scrolls into view.
+  function countUp(el, to) {
+    if (!el) return;
+    const from = +(el.dataset.shown || 0);
+    el.dataset.shown = to;
+    if (reduce || !("IntersectionObserver" in window)) { el.textContent = fmt(to); return; }
+    const run = () => {
+      const t0 = performance.now(), dur = Math.min(2200, 900 + Math.log10(to + 1) * 450);
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(from + (to - from) * e));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (el.dataset.seen) return run();
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); el.dataset.seen = 1; run(); } }, { threshold: 0.4 });
+    io.observe(el);
+  }
+
+  function showSupporters(n) {
+    if (n == null) return;
+    countUp($("#supCount"), n);
+    $("#supLabel").textContent = n === 1 ? "supporter so far" : n === 0 ? "supporters so far. Be the first!" : "supporters so far";
+  }
+
+  function showDownloads(n) {
+    if (n == null || n < SHOW_DOWNLOADS_FROM) return;
+    $("#dlStat").hidden = false;
+    countUp($("#dlCount"), n);
+    document.querySelectorAll("[data-dl-hero]").forEach((e) => (e.hidden = false));
+    document.querySelectorAll("[data-dl-num]").forEach((e) => (e.textContent = fmt(n)));
+  }
+
+  fetch("/api/stats").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d) return;
+    showSupporters(d.supporters);
+    showDownloads(d.downloads);
+  }).catch(() => {});
+
+  // Support button: one per visitor (the server also counts each visitor once).
+  const btn = $("#supportBtn");
+  const markSupported = () => {
+    btn.classList.add("done");
+    btn.querySelector("span").textContent = "You're a supporter. Thank you!";
+    btn.disabled = true;
+  };
+  if (stored.supported) markSupported();
+  btn?.addEventListener("click", async () => {
+    if (stored.supported) return;
+    btn.classList.add("pop");
+    try {
+      const r = await fetch("/api/support", { method: "POST" });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "error");
+      remember("supported", true);
+      markSupported();
+      showSupporters(d.supporters);
+    } catch {
+      $("#supNote").textContent = "Couldn't save that right now. Please try again in a bit.";
+    }
+  });
+
+  // Feedback form
+  const form = $("#fbForm"), status = $("#fbStatus");
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    status.className = "cm-status";
+    if ((data.message || "").trim().length < 3) { status.textContent = "Please write a little more."; status.classList.add("err"); return; }
+    const send = form.querySelector("button[type=submit]");
+    send.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again.");
+      form.reset();
+      status.textContent = "Thank you! Your feedback is on its way to me.";
+      status.classList.add("ok");
+    } catch (err) {
+      status.textContent = err.message;
+      status.classList.add("err");
+    } finally { send.disabled = false; }
+  });
 })();
