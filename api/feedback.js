@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const { redis, visitorId, isAdmin, send, readBody } = require("./_lib");
 
 const KINDS = ["idea", "bug", "love", "other", "pro"];
-const PLANS = { "7d": "7-day Trial", "30d": "30 days", "lifetime": "Lifetime" };
+const PLANS = { trial: "Free trial (7 days)", "7d": "7-day pass", "30d": "30 days", lifetime: "Lifetime" };
 const KEY = "feedback";        // a Redis list of JSON items, newest first
 const MAX_ITEMS = 5000;
 const PER_HOUR = 5;            // per visitor
