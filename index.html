@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="/styles.css?v=1.6.0b" />
 </head>
 <body>
   <!-- Icon sprite (no emoji anywhere) -->
@@ -79,11 +79,12 @@
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#features">Features</a>
-      <a href="#home">Home tab</a>
+      <a href="#home" class="lp2">Home tab</a>
       <a href="#looks" class="lp">Looks</a>
       <a href="#agents">AI agents</a>
       <a href="#live" class="lp">Live</a>
       <a href="#calls">Calls</a>
+      <a href="#claude">Claude</a>
       <a href="#gaming" class="lp2">Gaming</a>
       <a href="#pro" class="nav-pro">Pro</a>
       <a href="#community" class="lp">Feedback</a>
@@ -608,10 +609,11 @@
           <h2>Pick up without<br />looking away.</h2>
           <p>Someone calls on WhatsApp while you're deep in a game or a doc. The notch shows who it is with big Decline and Accept buttons, just like on a phone. Then the call lives in a tiny pill, one click from everything you need.</p>
           <ul class="ticks">
-            <li><svg><use href="#i-check"/></svg>Accept or decline WhatsApp calls right from the notch</li>
+            <li><svg><use href="#i-check"/></svg>Accept or decline WhatsApp calls right from the notch (Discord and Teams too, new)</li>
             <li><svg><use href="#i-check"/></svg>See their voice and yours as live sound bars</li>
             <li><svg><use href="#i-check"/></svg>Mute, change the call volume, jump to the call or hang up</li>
-            <li><svg><use href="#i-check"/></svg>A call pill that's always one click away, even when hidden</li>
+            <li><svg><use href="#i-check"/></svg><span><b>New:</b> just hover the call pill to bring the call back</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>New:</b> record both sides of the call to an M4A file</span></li>
             <li><svg><use href="#i-check"/></svg>Group calls too, in a Minimal or Glow style</li>
           </ul>
         </div>
@@ -651,6 +653,49 @@
             </div>
             <div class="cl-cursor"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CLAUDE (1.6) ========== -->
+    <section class="claude-sec" id="claude">
+      <div class="split split-rev">
+        <div class="ck-anim reveal" aria-hidden="true">
+          <div class="ck-screen">
+            <div class="lv-window ck-chat">
+              <div class="sa-bar"><i></i><i></i><i></i><span class="ck-chat-name"><b class="ck-spark"></b>Claude</span></div>
+              <div class="ck-msg">Summarize what I copied in 3 bullets</div>
+              <div class="ck-send-row"><span class="ck-send">Send</span></div>
+            </div>
+            <div class="ck-island">
+              <!-- 1: ask -->
+              <div class="ck-ask">
+                <div class="ck-ask-top"><b class="ck-spark"></b><strong>Ask Claude</strong><span class="ck-seg"><i class="on">Claude app</i><i>ChatGPT</i><i>Gemini</i></span></div>
+                <div class="ck-input"><span class="ck-typed">Summarize what I copied in 3 bullets</span><span class="ck-go"><svg><use href="#i-arrow"/></svg></span></div>
+                <div class="ck-quick"><i>Summarize</i><i>Translate</i><i>Fix grammar</i><i>Explain</i></div>
+              </div>
+              <!-- 2: Claude uses SiNotch -->
+              <div class="ck-toast ck-t1"><span class="ck-badge ck-orange"><svg><use href="#i-timer"/></svg></span><div><strong>Focus timer started</strong><small>25 min &middot; asked by Claude</small></div></div>
+              <div class="ck-toast ck-t2"><span class="ck-badge ck-yellow"><svg><use href="#i-cal"/></svg></span><div><strong>Added to your calendar</strong><small>Design review &middot; Fri 10:00</small></div></div>
+              <!-- 3: plan usage -->
+              <div class="ck-usage">
+                <div class="ck-u"><span><b class="ck-spark"></b>Claude Code</span><em>resets in 1h 48m</em><i><b style="--w:62%"></b></i><small>971K tokens this window</small></div>
+                <div class="ck-u"><span><b class="ck-dot"></b>Codex &middot; Plus</span><em>resets in 3h 10m</em><i><b class="ck-blue" style="--w:45%"></b></i><small>45% of your plan used</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="split-text reveal" style="--d:.1s">
+          <span class="eyebrow">New in 1.6 &middot; SiNotch Pro</span>
+          <h2>Claude, right<br />in your notch.</h2>
+          <p>Ask a question or tidy up text you copied, and it opens in a new Claude chat, already typed in. It runs on the Claude plan you already pay for, no API key needed. And it works the other way too: Claude can use SiNotch.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Ask Claude, ChatGPT or Gemini from the notch, on your own plan</li>
+            <li><svg><use href="#i-check"/></svg>One-tap summarize, translate, fix grammar and explain for copied text</li>
+            <li><svg><use href="#i-check"/></svg><span><b>Claude can use SiNotch:</b> start a focus timer, add events and to-dos, ping you when it's done</span></li>
+            <li><svg><use href="#i-check"/></svg>One click connects the Claude desktop app and Claude Code</li>
+            <li><svg><use href="#i-check"/></svg>See how much of your Claude Code and Codex plans you've used, and when they reset</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -908,6 +953,6 @@
     <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
-  <script src="/main.js?v=1.6.0" defer></script>
+  <script src="/main.js?v=1.6.0b" defer></script>
 </body>
 </html>
