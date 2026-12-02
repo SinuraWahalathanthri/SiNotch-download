@@ -5,7 +5,7 @@
   // ------------------------------------------------------------------ config
   const REPO = "SinuraWahalathanthri/SiNotch-download";
   const CONFIG = {
-    version: "1.6.2",
+    version: "1.6.3",
     size: "70 MB",
     setup: `https://github.com/${REPO}/releases/latest/download/SiNotch-Setup.exe`,
     portable: `https://github.com/${REPO}/releases/latest/download/SiNotch-portable.zip`,
