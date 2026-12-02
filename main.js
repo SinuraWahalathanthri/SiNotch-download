@@ -626,7 +626,7 @@
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again.");
       form.reset();
-      form.querySelector('input[name=plan][value="30d"]').checked = true;
+      form.querySelector('input[name=plan][value="lifetime"]').checked = true;
       status.textContent = "Thanks! Check your email soon for how to pay and your key.";
       status.classList.add("ok");
     } catch (err) {

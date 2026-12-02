@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=1.6.0b" />
+  <link rel="stylesheet" href="/styles.css?v=1.6.0c" />
 </head>
 <body>
   <!-- Icon sprite (no emoji anywhere) -->
@@ -802,17 +802,17 @@
           <p>For a busy week of calls, or a trip.</p>
           <button class="btn btn-ghost pc-btn" type="button" data-pick="7d">Get 7 days</button>
         </article>
-        <article class="price-card featured reveal" style="--d:.08s" data-plan="30d">
-          <div class="pc-top"><b>30 days</b><span class="pc-tag hot">Most popular</span></div>
+        <article class="price-card reveal" style="--d:.08s" data-plan="30d">
+          <div class="pc-top"><b>30 days</b><span class="pc-tag">Monthly</span></div>
           <div class="pc-price"><span>$2.99</span><small>for 30 days</small></div>
           <p>A month of answering calls without leaving what you're doing.</p>
-          <button class="btn btn-primary pc-btn" type="button" data-pick="30d">Get 30 days</button>
+          <button class="btn btn-ghost pc-btn" type="button" data-pick="30d">Get 30 days</button>
         </article>
-        <article class="price-card reveal" style="--d:.12s" data-plan="lifetime">
-          <div class="pc-top"><b>Lifetime</b><span class="pc-tag best">Best value</span></div>
+        <article class="price-card featured reveal" style="--d:.12s" data-plan="lifetime">
+          <div class="pc-top"><b>Lifetime</b><span class="pc-tag hot">Most popular</span></div>
           <div class="pc-price"><span>$6.99</span><small>once, forever</small></div>
-          <p>Pay once. Every Pro feature, now and later.</p>
-          <button class="btn btn-ghost pc-btn" type="button" data-pick="lifetime">Get Lifetime</button>
+          <p>Pay once, keep it forever. Every Pro feature, now and later. Less than three 30-day passes.</p>
+          <button class="btn btn-primary pc-btn" type="button" data-pick="lifetime">Get Lifetime</button>
         </article>
       </div>
 
@@ -836,8 +836,8 @@
         <div class="pf-plans" role="radiogroup" aria-label="Pass">
           <label><input type="radio" name="plan" value="trial" /><span>Free trial <em>7 days, $0</em></span></label>
           <label><input type="radio" name="plan" value="7d" /><span>7 days <em>$1.99</em></span></label>
-          <label><input type="radio" name="plan" value="30d" checked /><span>30 days <em>$2.99</em></span></label>
-          <label><input type="radio" name="plan" value="lifetime" /><span>Lifetime <em>$6.99</em></span></label>
+          <label><input type="radio" name="plan" value="30d" /><span>30 days <em>$2.99</em></span></label>
+          <label><input type="radio" name="plan" value="lifetime" checked /><span>Lifetime <em>$6.99</em></span></label>
         </div>
         <div class="pf-row">
           <label class="cm-field"><span>Name</span><input name="name" maxlength="100" autocomplete="name" placeholder="Your name" /></label>
@@ -940,7 +940,7 @@
         <details class="reveal"><summary>Does it work with Google Calendar?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. In <b>Settings &rsaquo; Home tab</b>, paste your calendar's <b>secret address in iCal format</b> (from Google Calendar's settings) and your events appear on the Home tab. There's no Google sign-in, and Outlook and iCloud links work too. To add an event, press <b>+</b>, fill it in, then choose <b>Add to Google Calendar</b>: Google opens with everything filled in, so you just press Save.</p></div></details>
         <details class="reveal"><summary>Where do my Shelf files go?<svg><use href="#i-plus"/></svg></summary><div><p>Into a normal folder you pick in Settings, on any drive. Open it in Explorer whenever you like; removing an item sends it to the Recycle Bin.</p></div></details>
         <details class="reveal"><summary>Can it sit on my second monitor?<svg><use href="#i-plus"/></svg></summary><div><p>Yes. By default every display gets its own island; turn that off in Settings to keep one on the display you choose. Win + Alt + Space always opens the island on the display your cursor is on.</p></div></details>
-        <details class="reveal"><summary>What does SiNotch Pro cost, and how do I get it?<svg><use href="#i-plus"/></svg></summary><div><p>Start with a free 7-day trial (one per PC). After that, 7 days is $1.99, 30 days is $2.99 and Lifetime is $6.99. Fill in the <a href="#pro">Pro form</a>: a trial key comes straight back, and for a paid pass you'll get a reply with how to pay and then your key. Paste it in <b>Settings &rsaquo; SiNotch Pro</b>. Keys are checked on your PC: no account needed. SiNotch itself stays free.</p></div></details>
+        <details class="reveal"><summary>What does SiNotch Pro cost, and how do I get it?<svg><use href="#i-plus"/></svg></summary><div><p>Start with a free 7-day trial (one per PC). After that, 7 days is $1.99, 30 days is $2.99 and Lifetime, the most popular, is $6.99 once. Fill in the <a href="#pro">Pro form</a>: a trial key comes straight back, and for a paid pass you'll get a reply with how to pay and then your key. Paste it in <b>Settings &rsaquo; SiNotch Pro</b>. Keys are checked on your PC: no account needed. SiNotch itself stays free.</p></div></details>
         <details class="reveal"><summary>How can I suggest a feature or report a bug?<svg><use href="#i-plus"/></svg></summary><div><p>Use the <a href="#community">feedback form</a> on this page. Every message is read, and many features in SiNotch started as someone's suggestion. Add your email if you'd like a reply.</p></div></details>
         <details class="reveal"><summary>How do I uninstall it?<svg><use href="#i-plus"/></svg></summary><div><p>Open <b>Settings &rsaquo; Apps</b>, find <b>SiNotch</b> and choose Uninstall. Your Shelf files are left untouched.</p></div></details>
       </div>
@@ -953,6 +953,6 @@
     <nav><a href="#download">Download</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/releases">Releases</a><a href="https://github.com/SinuraWahalathanthri/SiNotch-download/blob/main/LICENSE">License</a><a href="#top">Back to top</a></nav>
   </footer>
 
-  <script src="/main.js?v=1.6.0b" defer></script>
+  <script src="/main.js?v=1.6.0c" defer></script>
 </body>
 </html>
