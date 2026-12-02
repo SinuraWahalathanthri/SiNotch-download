@@ -612,26 +612,26 @@
     form.classList.remove("flash"); void form.offsetWidth; form.classList.add("flash");
     setTimeout(() => form.querySelector("input[name=email]")?.focus({ preventScroll: true }), 500);
   }));
-  form.addEventListener("submit", async (e) => {
+  // The request goes to WhatsApp as a ready-written message; a copy also lands in the admin inbox.
+  const WHATSAPP = "94766133230";
+  const PLANS = { trial: "Free trial (7 days, $0)", "7d": "7 days ($1.99)", "30d": "30 days ($2.99)", lifetime: "Lifetime ($6.99)" };
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     data.kind = "pro";
     status.className = "cm-status";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "")) { status.textContent = "Please add a valid email so your key can reach you."; status.classList.add("err"); return; }
-    const send = form.querySelector("button[type=submit]");
-    send.disabled = true;
-    status.textContent = "Sending...";
-    try {
-      const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again.");
-      form.reset();
-      form.querySelector('input[name=plan][value="lifetime"]').checked = true;
-      status.textContent = "Thanks! Check your email soon for how to pay and your key.";
-      status.classList.add("ok");
-    } catch (err) {
-      status.textContent = err.message;
-      status.classList.add("err");
-    } finally { send.disabled = false; }
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { status.textContent = "That email doesn't look right. Fix it or leave it empty."; status.classList.add("err"); return; }
+    if (data.website) return; // bots fill the hidden field
+    const lines = ["Hi! I'd like a SiNotch Pro key.", "Pass: " + (PLANS[data.plan] || data.plan)];
+    if (data.name) lines.push("Name: " + data.name.trim());
+    if (data.email) lines.push("Email: " + data.email.trim());
+    if (data.message) lines.push("", data.message.trim());
+    const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+    // Open straight from the click so the browser doesn't block it ("noopener" would make open() return null).
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+    fetch("/api/feedback", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
+    status.textContent = "WhatsApp is opening with your request. Just press Send.";
+    status.classList.add("ok");
   });
 })();

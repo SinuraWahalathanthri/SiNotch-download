@@ -33,9 +33,8 @@ async function submit(req, res) {
   const plan = PLANS[b.plan] ? b.plan : "";
   const name = String(b.name || "").trim().slice(0, 100);
   if (kind === "pro") {
-    // Pro requests: the reply (with the key) goes to this email
+    // Pro requests: sent on WhatsApp too, so the email is optional (the reply can go to either)
     if (!plan) return send(res, 400, { error: "Please pick a pass." });
-    if (!email) return send(res, 400, { error: "Please add your email so the key can reach you." });
   } else if (message.length < 3) return send(res, 400, { error: "Please write a little more." });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { error: "That email doesn't look right." });
 
